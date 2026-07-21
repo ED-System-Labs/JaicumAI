@@ -1,5 +1,11 @@
 # Jaicum AI — Personal Chatbot
+<div align="center">
 
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://jaicuumai.streamlit.app/)
+
+**Try it live → [jaicuumai.streamlit.app](https://jaicuumai.streamlit.app/)**
+
+</div>
 A personal chatbot web app, built with Streamlit and Google's Gemini API. It's meant for personal/casual use — chat with it yourself, or share the link with friends.
 
 The bot's personality, name, and behavior are fully custom, defined in a system prompt in app.py. Under the hood it's powered by Google's Gemini free tier. 

@@ -1,9 +1,10 @@
-# Jaicum AI — Personal Chatbot
 <div align="center">
   <a href="https://jaicuumai.streamlit.app/">
     <img src="https://img.shields.io/badge/💬_Jaicum_AI-Launch_Now-FF4B8E?style=for-the-badge&logo=streamlit&logoColor=white" alt="Jaicum AI">
   </a>
 </div>
+# Jaicum AI — Personal Chatbot
+
 A personal chatbot web app, built with Streamlit and Google's Gemini API. It's meant for personal/casual use — chat with it yourself, or share the link with friends.
 
 The bot's personality, name, and behavior are fully custom, defined in a system prompt in app.py. Under the hood it's powered by Google's Gemini free tier. 

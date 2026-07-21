@@ -1,6 +1,8 @@
+import json 
 import streamlit as st
 from google import genai
 from google.genai import types
+from streamlit_local_storage import LocalStorage
 
 # ─────────────────────────────────────────────────────────────
 # EDIT THIS: your bot's personality, name, and behavior
@@ -21,6 +23,7 @@ mentioning when to or not to be dominant or rub one out instead of simply mentio
 
 BOT_NAME = "Jaicum AI"
 MODEL = "gemini-3-flash-preview"  # free tier model
+STORAGE_KEY = "Jaicum_AI_history"  # key used in the browser's local storage
 
 # ─────────────────────────────────────────────────────────────
 # App setup
@@ -29,9 +32,51 @@ st.set_page_config(page_title=BOT_NAME, page_icon="💬")
 st.title(f"💬 {BOT_NAME}")
 
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
+localS = LocalStorage()
 
+
+# ─────────────────────────────────────────────────────────────
+# Sidebar: clear button up top, caption pinned to the bottom-left
+# ─────────────────────────────────────────────────────────────
+with st.sidebar:
+    if st.button("Clear conversation"):
+        st.session_state.messages = []
+        localS.deleteItem(STORAGE_KEY)
+        st.rerun()
+
+    st.markdown(
+        """
+        <style>
+        .sidebar-footer {
+            position: fixed;
+            bottom: 1rem;
+            left: 1rem;
+            font-size: 0.8rem;
+            color: gray;
+            max-width: 15rem;
+        }
+        </style>
+        <div class="sidebar-footer">
+            Chatting with %s, powered by Google Gemini (free tier).<br>
+            Chat history is saved on this device only.
+        </div>
+        """
+        % BOT_NAME,
+        unsafe_allow_html=True,
+    )
+
+# Load past messages from this browser's local storage (per-device, no account)
 if "messages" not in st.session_state:
-    st.session_state.messages = []
+    stored = localS.getItem(STORAGE_KEY)
+    try:
+        st.session_state.messages = json.loads(stored) if stored else []
+    except (TypeError, json.JSONDecodeError):
+        st.session_state.messages = []
+
+
+def save_history():
+    """Persist the current chat to this browser's local storage."""
+    localS.setItem(STORAGE_KEY, json.dumps(st.session_state.messages), key=f"save_{len(st.session_state.messages)}",)
 
 # Display chat history
 for message in st.session_state.messages:
@@ -41,6 +86,7 @@ for message in st.session_state.messages:
 # Handle new input
 if prompt := st.chat_input(f"Message {BOT_NAME}..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
+    save_history()
     with st.chat_message("user"):
         st.markdown(prompt)
 
@@ -76,10 +122,5 @@ if prompt := st.chat_input(f"Message {BOT_NAME}..."):
             placeholder.markdown(full_response)
 
     st.session_state.messages.append({"role": "assistant", "content": full_response})
+    save_history()
 
-# Sidebar: clear chat
-with st.sidebar:
-    st.caption(f"Chatting with {BOT_NAME}, powered by Google Gemini (free tier).")
-    if st.button("Clear conversation"):
-        st.session_state.messages = []
-        st.rerun()

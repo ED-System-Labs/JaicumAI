@@ -1,69 +1,20 @@
-# Your Chatbot
+# Jaicum AI — Personal Chatbot
 
-A personal chatbot built with Streamlit and Google's free Gemini API, ready to
-share with friends via a link — no server, no bill.
+A personal chatbot web app, built with Streamlit and Google's Gemini API. It's meant for personal/casual use — chat with it yourself, or share the link with friends.
 
-## 1. Get a free API key
+The bot's personality, name, and behavior are fully custom, defined in a system prompt in app.py. Under the hood it's powered by Google's Gemini free tier. 
 
-1. Go to https://aistudio.google.com/apikey
-2. Sign in with a Google account (no credit card needed)
-3. Click "Create API key" and copy it
+## How it works
+Frontend/hosting: Streamlit Community Cloud 
+Model: Google Gemini (gemini-3-flash-preview), via the free tier of the Gemini API
+Chat history: stored per-browser-session only — refreshing the page or closing the tab clears it. Nothing is saved permanently.
 
-This gives you a daily-refreshing free quota (currently ~1,500 requests/day,
-shared across everyone who uses your app) on Gemini 2.5 Flash.
+## Usage limits
+This runs entirely on Gemini's free tier, which comes with real limits worth knowing about:
+- Daily request cap: roughly 1,500 requests/day (subject to change by Google). This is shared across everyone using the app — it's tied to one API key, not given per-person.
+- Rate limit: a cap on requests per minute, so rapid-fire messages from many people at once could briefly get throttled.
+- Resets daily, roughly every 24 hours.
+- If the daily quota is hit, the app won't crash — it shows a message asking to try again later instead of a real response.
+- Being a free/preview model, Google can change, rename, or deprecate it with little notice. If the bot suddenly stops responding with a 404 error, the model name in app.py likely needs updating — check Gemini's current model list.
 
-## 2. Run it locally
-
-```bash
-# Create and activate an environment
-conda create -n chatbot python=3.11
-conda activate chatbot
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Add your API key
-cp .streamlit/secrets.toml.example .streamlit/secrets.toml
-# then edit .streamlit/secrets.toml and paste in your real key
-
-# Run
-streamlit run app.py
-```
-
-Your app opens at `http://localhost:8501`.
-
-## 3. Customize the personality
-
-Open `app.py` and edit the `SYSTEM_PROMPT` and `BOT_NAME` near the top of the
-file. This is the entire "personality" of your bot — its name, tone, quirks,
-and what it will/won't talk about. Nothing else needs to change to reskin it.
-
-## 4. Deploy so friends can use it — for free
-
-1. Push this folder to a GitHub repo
-   (make sure `.streamlit/secrets.toml` is NOT included — `.gitignore` already
-   excludes it, but double check before pushing)
-2. Go to [share.streamlit.io](https://share.streamlit.io) and sign in with GitHub
-3. Click "New app", pick your repo, branch, and `app.py` as the main file
-4. Before deploying, click "Advanced settings" → "Secrets" and paste in:
-   ```toml
-   GEMINI_API_KEY = "your-real-key"
-   ```
-5. Deploy. You'll get a `https://<something>.streamlit.app` link — share that
-   with friends.
-
-Streamlit Community Cloud hosting is free, and the Gemini free tier has no
-credit card attached, so there's nothing to bill — ever, unless you later
-choose to upgrade for higher limits.
-
-## Good to know
-
-- **The daily quota is shared**, not per-friend. It's tied to your one API
-  key/project, refreshes roughly every 24 hours, and comfortably covers casual
-  use among a handful of people. If it's ever exhausted for the day, the app
-  will show a friendly error instead of crashing — people just try again later.
-- **Free-tier prompts may be used by Google to improve their models.** Don't
-  put anything sensitive through it. If that ever matters, Google's paid tier
-  removes this, but that reintroduces cost.
-- Quotas and terms for free API tiers can change — check current limits at
-  https://ai.google.dev/gemini-api/docs/rate-limits if something seems off.
+Privacy note: free-tier prompts may be used by Google to improve their models. Don't send anything too sensitive through it.

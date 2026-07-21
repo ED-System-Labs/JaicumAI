@@ -1,7 +1,7 @@
 # Jaicum AI — Personal Chatbot
 <div align="center">
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://jaicuumai.streamlit.app/)
+[![Streamlit App](https://jaicuumai.streamlit.app/)
 
 **Try it live → [jaicuumai.streamlit.app](https://jaicuumai.streamlit.app/)**
 

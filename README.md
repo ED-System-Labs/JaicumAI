@@ -19,7 +19,7 @@ The bot's personality, name, and behavior are fully custom. Jaicum's system prom
 ## How it works
 - Frontend/hosting: Streamlit Community Cloud 
 - Model: Google Gemini (gemini-3-flash-preview), via the free tier of the Gemini API
-- System prompt: stored seperately in system_prompt.txt and loaded via jaicumai.py
+- System prompt: stored seperately in `system_prompt.txt` and loaded via `jaicumai.py`
 - Chat history: stored locally in the user's browser using browser local storage. Conversations can persist across refreshes and browser restarts until the user clears the conversation or browser storage.
 
 ## Run your own copy

@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://jaicuumai.streamlit.app/">
+  <a href="https://vzvjoawdxgqcmdw97xtbzr.streamlit.app/">
     <img src="https://img.shields.io/badge/💬_Jaicum_AI-Launch_Now-FF4B8E?style=for-the-badge&logo=streamlit&logoColor=white" alt="Jaicum AI">
   </a>
 </div>

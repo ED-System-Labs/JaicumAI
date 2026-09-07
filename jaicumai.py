@@ -93,20 +93,34 @@ if prompt := st.chat_input(f"Message {BOT_NAME}..."):
             stream = client.models.generate_content_stream(
                 model=MODEL,
                 contents=history,
-                config=types.GenerateContentConfig(system_instruction=SYSTEM_PROMPT),
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_PROMPT
+                ),
             )
+
             for chunk in stream:
                 if chunk.text:
                     full_response += chunk.text
                     placeholder.markdown(full_response + "▌")
+
             placeholder.markdown(full_response)
+
         except Exception as e:
-            full_response = (
-                "Ran into an error talking to the model. This can happen if "
-                "today's free quota is used up — try again after it resets. "
-                f"\n\n(details: {e})"
-            )
+            error_text = str(e)
+
+            if "RESOURCE_EXHAUSTED" in error_text or "429" in error_text:
+                full_response = (
+                    "Mmm, look at you, greedy 💀 You’ve officially used up all your turns with me for now. "
+                    "I’m tapped out and need a minute to recharge. Try me again after the limit resets, babe."
+                )
+            else:
+                full_response = (
+                    "Jaicum tripped over something technical 😭 "
+                    "Give me a second and try again."
+                )
+
             placeholder.markdown(full_response)
+    placeholder.markdown(full_response)
 
     st.session_state.messages.append({"role": "assistant", "content": full_response})
     save_history()

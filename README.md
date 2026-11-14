@@ -4,10 +4,13 @@
   </a>
 </div>
 
-# Jaicum AI — Personal Chatbot
-A personal chatbot web app, built with Streamlit and Google's Gemini API. It's meant for personal/casual use or to chat with it yourself, or share the link with friends.
+# Jaicum AI — Personal Chatbot & Local AI Bridge
 
-The bot's personality, name, and behavior are fully custom. Jaicum's system prompt is defined in a text file which is read and utilized by jaicumai.py. Under the hood it's powered by Google's Gemini free tier. 
+A personal AI chatbot built with Streamlit, Python, and Google's Gemini API. JaicumAI is intended for personal and casual use, whether you want to chat with it yourself, share it with friends, or integrate it into compatible games and applications.
+
+The bot's personality, name, and behavior are fully customizable through a separate system_prompt.txt file. 
+
+JaicumAI also includes a standalone local OpenAI-compatible API bridge, allowing external applications to use the same AI model and custom personality without relying on the hosted Streamlit website. This includes, in example, support for Bongo Waifu on Steam, with the potential for additional game and application integrations in the future.
 
 ## Features
 - Custom Jaicum personality and behavior
@@ -15,6 +18,12 @@ The bot's personality, name, and behavior are fully custom. Jaicum's system prom
 - Browser-local conversation history
 - Clear conversation button
 - Separate `system_prompt.txt` for easier personality editing
+- Local OpenAI-compatible API bridge
+- Bongo Waifu (Steam) AI integration
+- Support for compatible external AI applications
+- Windows one-click bridge launcher
+- Shared personality and model configuration
+- Persistent local API authentication support
 
 ## How it works
 - Frontend/hosting: Streamlit Community Cloud 
@@ -29,6 +38,82 @@ If you want to customize Jaicum for yourself, you can fork or clone this reposit
 - Your Gemini API key should be stored in: `.streamlit/secrets.toml`
 - That file should never be committed to GitHub. Using a `.gitignore` file to exclude `.streamlit/secrets.toml` is strongly recommended.
 
+## Local AI Bridge & External Integrations
+
+JaicumAI can now be used outside of its Streamlit web application through a standalone local API bridge. This allows compatible games, desktop applications, and other software to interact with Jaicum using an OpenAI-compatible API.
+
+The bridge was initially developed and successfully tested with **Bongo Waifu** on Steam, allowing the game to generate dialogue using Jaicum's custom personality and Google Gemini.
+
+### Bridge Features
+- Uses the existing `system_prompt.txt` personality.
+- Automatically reads the configured Gemini model from `jaicumai.py`.
+- Supports custom project directory paths.
+- Runs independently of the hosted Streamlit application.
+- Supports streaming and non-streaming API responses.
+- Requires no additional Python packages.
+- Uses separate local API authentication.
+- Supports persistent authentication between launches.
+
+### Running the Bridge
+
+Python 3.11 or newer and a valid Gemini API key are required.
+
+From within the JaicumAI project directory, run:
+
+```bash
+python jaicum_bridge.py --project .
+```
+
+If using the `jaicum` Conda environment, activate it first:
+
+```bash
+conda activate jaicum
+```
+
+Alternatively, Windows users can double-click `launch_bridge.bat` to automatically activate the environment and launch the bridge.
+
+The provided BAT launcher assumes Miniconda is installed in its standard user directory and an environment named `jaicum` exists. Users with different installations may need to adjust the launcher.
+
+The bridge can also be run from outside the project directory:
+
+```bash
+python jaicum_bridge.py
+```
+
+You will be prompted to provide the path to your JaicumAI project folder.
+
+### Connecting Bongo Waifu
+
+Once the bridge is running, open Bongo Waifu's AI settings and configure the following:
+
+| Setting | Value |
+| --- | --- |
+| AI Connection | API |
+| Provider | Custom / OpenAI-compatible |
+| Base URL | `http://127.0.0.1:8000/v1` |
+| API Key | Local bridge key displayed in the terminal |
+| Model | `jaicum-ai` |
+
+Refresh the model list, select `jaicum-ai`, and use **Talk Now** to test the connection.
+
+The bridge must remain running while the game is using it.
+
+### Security & Privacy
+
+- The bridge server is restricted to localhost (`127.0.0.1`).
+- Gemini API credentials are loaded at runtime and are not hardcoded.
+- Gemini credentials do not need to be entered into connected games or applications.
+- The bridge does not save conversation history.
+- Game conversation history is separate from the hosted Streamlit chatbot.
+- Game messages and Jaicum's system prompt are sent to Google's Gemini API.
+- API requests may share the same Gemini quota as the web application when using the same API project.
+
+### External Application Compatibility
+
+Although initially developed for Bongo Waifu, the bridge may also be used with other applications that support custom OpenAI-compatible API endpoints.
+
+Compatibility with every application or OpenAI API feature is not guaranteed. Additional integrations may be supported in future updates.
+
 ## Usage limits
 This runs entirely on Gemini's free tier, which comes with real limits worth knowing about:
 - Daily request cap: roughly 1,500 requests/day (subject to change by Google). This is shared across everyone using the app — it's tied to one API key, not given per-person.
@@ -41,6 +126,7 @@ This runs entirely on Gemini's free tier, which comes with real limits worth kno
 Free-tier prompts may be used by Google to improve their models. Don't send any content that may be too sensitive through it.
 
 ## Roadmap
+*This list is in no specific order*
 - Additional AI providers
 - Selectable AI models / "brainpower"
 - Provider switching or fallback
